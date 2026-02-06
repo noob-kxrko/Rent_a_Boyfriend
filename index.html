@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerardy Xavier - Servicio de Acompañamiento Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --gold: #f39c12;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .profile-icon {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 2rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border: 4px solid rgba(255,255,255,0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .about {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .about-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .services {
+            padding: 5rem 2rem;
+            background: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid var(--accent);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-price {
+            font-size: 2rem;
+            color: var(--secondary);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .service-duration {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .service-features i {
+            color: #27ae60;
+            margin-right: 0.5rem;
+        }
+
+        .pricing {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid var(--light);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--gold);
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(243, 156, 18, 0.2);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .pricing-badge {
+            background: var(--gold);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-name {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .pricing-period {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .pricing-features i {
+            color: #27ae60;
+            margin-right: 0.5rem;
+        }
+
+        .testimonials {
+            padding: 5rem 2rem;
+            background: var(--light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-rating {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .testimonial-info h4 {
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .booking {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 3rem auto;
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            animation: slideDown 0.5s;
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            color: #27ae60;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem;
+                transition: left 0.3s;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .booking-form {
+                padding: 2rem 1.5rem;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                Gerardy Xavier
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio" onclick="closeMenu()">Inicio</a></li>
+                <li><a href="#sobre-mi" onclick="closeMenu()">Sobre Mí</a></li>
+                <li><a href="#servicios" onclick="closeMenu()">Servicios</a></li>
+                <li><a href="#precios" onclick="closeMenu()">Precios</a></li>
+                <li><a href="#testimonios" onclick="closeMenu()">Testimonios</a></li>
+                <li><a href="#reservar" onclick="closeMenu()">Reservar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <div class="profile-icon">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <h1>Gerardy Xavier</h1>
+            <p>Servicio Premium de Acompañamiento Profesional</p>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;">
+                <i class="fas fa-ruler-vertical"></i> 1.85m | 
+                <i class="fas fa-star"></i> Certificado | 
+                <i class="fas fa-shield-alt"></i> 100% Confiable
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#reservar" class="btn">Reservar Ahora</a>
+                <a href="#sobre-mi" class="btn btn-outline">Conocer Más</a>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Clientes Satisfechos</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4.9/5</div>
+                    <div class="stat-label">Calificación Promedio</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Años de Experiencia</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-mi" class="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Mí</h2>
+            <p class="section-subtitle">Conoce a tu acompañante profesional</p>
+            
+            <div style="max-width: 800px; margin: 0 auto 3rem; text-align: center; font-size: 1.1rem; color: #555; line-height: 1.8;">
+                Soy Gerardy Xavier, un profesional dedicado a brindar experiencias de acompañamiento excepcionales. 
+                Con 1.85m de altura y una personalidad carismática, me especializo en crear momentos memorables 
+                adaptados a tus necesidades específicas. Mi compromiso es la excelencia, la discreción y la satisfacción total del cliente.
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Altamente Educado</h3>
+                    <p>Formación universitaria y cultura general amplia para conversaciones interesantes</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Excelente Conversador</h3>
+                    <p>Habilidad para conectar genuinamente y crear ambientes cómodos</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Estilo de Vida Activo</h3>
+                    <p>Mantiene una imagen profesional y saludable en todo momento</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Puntual y Confiable</h3>
+                    <p>Respeto absoluto por tu tiempo y compromisos</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>100% Discreto</h3>
+                    <p>Tu privacidad es mi prioridad máxima</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Multilingüe</h3>
+                    <p>Español nativo, inglés fluido</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="services">
+        <div class="container">
+            <h2 class="section-title">Servicios Disponibles</h2>
+            <p class="section-subtitle">Paquetes diseñados para cada ocasión especial</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Cena Romántica</h3>
+                    <div class="service-price">$85</div>
+                    <div class="service-duration">3 horas</div>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Conversación agradable</li>
+                        <li><i class="fas fa-check"></i> Modales impecables</li>
+                        <li><i class="fas fa-check"></i> Vestimenta formal</li>
+                        <li><i class="fas fa-check"></i> Fotos opcionales</li>
+                    </ul>
+                    <a href="#reservar" class="btn" style="margin-top: 1.5rem; display: block; text-align: center;">Reservar</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Evento Social</h3>
+                    <div class="service-price">$120</div>
+                    <div class="service-duration">4 horas</div>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Bodas y fiestas</li>
+                        <li><i class="fas fa-check"></i> Interacción social natural</li>
+                        <li><i class="fas fa-check"></i> Protocolo y etiqueta</li>
+                        <li><i class="fas fa-check"></i> Apoyo emocional</li>
+                    </ul>
+                    <a href="#reservar" class="btn" style="margin-top: 1.5rem; display: block; text-align: center;">Reservar</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Reunión Familiar</h3>
+                    <div class="service-price">$100</div>
+                    <div class="service-duration">5 horas</div>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Presentación ante familia</li>
+                        <li><i class="fas fa-check"></i> Historias convincentes</li>
+                        <li><i class="fas fa-check"></i> Personalidad adaptable</li>
+                        <li><i class="fas fa-check"></i> Total discreción</li>
+                    </ul>
+                    <a href="#reservar" class="btn" style="margin-top: 1.5rem; display: block; text-align: center;">Reservar</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Evento Corporativo</h3>
+                    <div class="service-price">$150</div>
+                    <div class="service-duration">6 horas</div>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Networking profesional</li>
+                        <li><i class="fas fa-check"></i> Presentación ejecutiva</li>
+                        <li><i class="fas fa-check"></i> Conversación de negocios</li>
+                        <li><i class="fas fa-check"></i> Imagen corporativa</li>
+                    </ul>
+                    <a href="#reservar" class="btn" style="margin-top: 1.5rem; display: block; text-align: center;">Reservar</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Fin de Semana</h3>
+                    <div class="service-price">$650</div>
+                    <div class="service-duration">2 días</div>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Viaje completo</li>
+                        <li><i class="fas fa-check"></i> Actividades variadas</li>
+                        <li><i class="fas fa-check"></i> Planificación incluida</li>
+                        <li><i class="fas fa-check"></i> Experiencia inolvidable</li>
+                    </ul>
+                    <a href="#reservar" class="btn" style="margin-top: 1.5rem; display: block; text-align: center;">Reservar</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Paquete Personalizado</h3>
+                    <div class="service-price">Variable</div>
+                    <div class="service-duration">A medida</div>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Diseñado para ti</li>
+                        <li><i class="fas fa-check"></i> Flexibilidad total</li>
+                        <li><i class="fas fa-check"></i> Requisitos especiales</li>
+                        <li><i class="fas fa-check"></i> Consulta gratuita</li>
+                    </ul>
+                    <a href="#reservar" class="btn" style="margin-top: 1.5rem; display: block; text-align: center;">Consultar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="precios" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Planes y Tarifas</h2>
+            <p class="section-subtitle">Opciones flexibles para cada necesidad</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Básico</div>
+                    <div class="pricing-price">$60</div>
+                    <div class="pricing-period">por hora</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Conversación agradable</li>
+                        <li><i class="fas fa-check"></i> Vestimenta casual</li>
+                        <li><i class="fas fa-check"></i> Actividades simples</li>
+                        <li><i class="fas fa-check"></i> Mínimo 2 horas</li>
+                        <li><i class="fas fa-check"></i> Cancelación 24h</li>
+                    </ul>
+                    <a href="#reservar" class="btn" style="margin-top: 1.5rem; width: 100%;">Seleccionar</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">MÁS POPULAR</div>
+                    <div class="pricing-name">Premium</div>
+                    <div class="pricing-price">$50</div>
+                    <div class="pricing-period">por hora</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Todo del plan Básico</li>
+                        <li><i class="fas fa-check"></i> Vestimenta formal</li>
+                        <li><i class="fas fa-check"></i> Eventos especiales</li>
+                        <li><i class="fas fa-check"></i> Fotos incluidas</li>
+                        <li><i class="fas fa-check"></i> Planificación detallada</li>
+                        <li><i class="fas fa-check"></i> Mínimo 4 horas</li>
+                    </ul>
+                    <a href="#reservar" class="btn" style="margin-top: 1.5rem; width: 100%;">Seleccionar</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-name">VIP</div>
+                    <div class="pricing-price">$45</div>
+                    <div class="pricing-period">por hora</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Todo del plan Premium</li>
+                        <li><i class="fas fa-check"></i> Disponibilidad prioritaria</li>
+                        <li><i class="fas fa-check"></i> Múltiples eventos</li>
+                        <li><i class="fas fa-check"></i> Viajes incluidos</li>
+                        <li><i class="fas fa-check"></i> Personalización total</li>
+                        <li><i class="fas fa-check"></i> Mínimo 8 horas</li>
+                    </ul>
+                    <a href="#reservar" class="btn" style="margin-top: 1.5rem; width: 100%;">Seleccionar</a>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: center; background: #fff3cd; padding: 1.5rem; border-radius: 10px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                <i class="fas fa-info-circle" style="color: #856404; font-size: 1.5rem;"></i>
+                <p style="color: #856404; margin-top: 0.5rem; font-weight: 600;">
+                    Todas las tarifas son por servicio de acompañamiento únicamente. 
+                    Gastos adicionales (restaurantes, entradas, viajes) se cobran por separado.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonios" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Testimonios</h2>
+            <p class="section-subtitle">Lo que dicen nuestros clientes satisfechos</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Gerardy hizo que mi evento corporativo fuera un éxito total. Su profesionalismo 
+                        y conversación interesante impresionaron a todos mis colegas. Definitivamente lo 
+                        recomiendo para eventos de negocios."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>María González</h4>
+                            <p>Ejecutiva de Marketing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Mi familia quedó encantada con Gerardy en la reunión familiar. Su carisma natural 
+                        y modales impecables hicieron que todos se sintieran cómodos. ¡Fue perfecto!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Ana Martínez</h4>
+                            <p>Consultora</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Excelente servicio para la boda de mi mejor amiga. Gerardy fue el acompañante 
+                        perfecto: atento, elegante y con gran sentido del humor. ¡Superó mis expectativas!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Laura Sánchez</h4>
+                            <p>Diseñadora</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Contraté a Gerardy para una cena importante y fue increíble. Su altura imponente 
+                        y presencia elegante causaron una excelente impresión. Totalmente profesional."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Carmen Rodríguez</h4>
+                            <p>Abogada</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "El fin de semana que pasé con el servicio de Gerardy fue maravilloso. Planificó 
+                        todo perfectamente y la experiencia fue inolvidable. Vale cada centavo."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Patricia López</h4>
+                            <p>Empresaria</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Servicio excepcional de principio a fin. Gerardy es puntual, respetuoso y tiene 
+                        una conversación fascinante. Lo he contratado múltiples veces y siempre impecable."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Isabel Fernández</h4>
+                            <p>Directora de RR.HH.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservar" class="booking">
+        <div class="container">
+            <h2 class="section-title">Reserva Tu Cita</h2>
+            <p class="section-subtitle">Completa el formulario y te contactaremos pronto</p>
+            
+            <form class="booking-form" id="bookingForm" onsubmit="sendEmail(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" name="telefono" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="servicio">Tipo de Servicio *</label>
+                        <select id="servicio" name="servicio" required>
+                            <option value="">Selecciona un servicio</option>
+                            <option value="cena">Cena Romántica - $85</option>
+                            <option value="evento">Evento Social - $120</option>
+                            <option value="familia">Reunión Familiar - $100</option>
+                            <option value="corporativo">Evento Corporativo - $150</option>
+                            <option value="weekend">Fin de Semana - $650</option>
+                            <option value="personalizado">Paquete Personalizado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha">Fecha Preferida *</label>
+                        <input type="date" id="fecha" name="fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hora">Hora Preferida *</label>
+                        <input type="time" id="hora" name="hora" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="duracion">Duración Estimada *</label>
+                    <select id="duracion" name="duracion" required>
+                        <option value="">Selecciona duración</option>
+                        <option value="2">2 horas</option>
+                        <option value="3">3 horas</option>
+                        <option value="4">4 horas</option>
+                        <option value="5">5 horas</option>
+                        <option value="6">6 horas</option>
+                        <option value="8">8 horas</option>
+                        <option value="full">Día completo</option>
+                        <option value="weekend">Fin de semana</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ubicacion">Ubicación del Evento *</label>
+                    <input type="text" id="ubicacion" name="ubicacion" placeholder="Ciudad y lugar específico" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="detalles">Detalles Adicionales</label>
+                    <textarea id="detalles" name="detalles" placeholder="Cuéntanos más sobre el evento, requisitos especiales, código de vestimenta, etc."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" required>
+                        <span>Acepto los términos y condiciones del servicio *</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; padding: 1.2rem; font-size: 1.1rem;">
+                    <i class="fas fa-calendar-check"></i> Enviar Solicitud de Reserva
+                </button>
+
+                <p style="text-align: center; margin-top: 1.5rem; color: #666; font-size: 0.9rem;">
+                    <i class="fas fa-lock"></i> Tu información está segura y será tratada con confidencialidad
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Gerardy Xavier</h3>
+                <p>Servicio premium de acompañamiento profesional con más de 3 años de experiencia brindando momentos inolvidables.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#sobre-mi">Sobre Mí</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#precios">Precios</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#reservar">Reservar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="#servicios">Cena Romántica</a></li>
+                    <li><a href="#servicios">Eventos Sociales</a></li>
+                    <li><a href="#servicios">Reuniones Familiares</a></li>
+                    <li><a href="#servicios">Eventos Corporativos</a></li>
+                    <li><a href="#servicios">Paquetes Fin de Semana</a></li>
+                    <li><a href="#servicios">Servicios Personalizados</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@gerardyxavier.com</li>
+                    <li><i class="fas fa-phone"></i> +1 (809) 555-0123</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Santo Domingo, RD</li>
+                    <li><i class="fas fa-clock"></i> Lun-Dom: 9AM-11PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Gerardy Xavier. Todos los derechos reservados. | Política de Privacidad | Términos de Servicio</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>¡Reserva Enviada!</h2>
+            <p>Gracias por tu interés. Hemos recibido tu solicitud de reserva y te contactaremos dentro de las próximas 24 horas para confirmar los detalles.</p>
+            <button class="btn" onclick="closeModal()">Entendido</button>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY");
+        })();
+    </script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        function sendEmail(event) {
+            event.preventDefault();
+            
+            // Obtener valores del formulario
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const telefono = document.getElementById('telefono').value;
+            const servicio = document.getElementById('servicio').value;
+            const fecha = document.getElementById('fecha').value;
+            const hora = document.getElementById('hora').value;
+            const duracion = document.getElementById('duracion').value;
+            const ubicacion = document.getElementById('ubicacion').value;
+            const detalles = document.getElementById('detalles').value;
+            
+            // Parámetros para EmailJS
+            const templateParams = {
+                to_email: 'jhonmaix23@gmail.com',
+                from_name: nombre,
+                from_email: email,
+                telefono: telefono,
+                servicio: servicio,
+                fecha: fecha,
+                hora: hora,
+                duracion: duracion,
+                ubicacion: ubicacion,
+                detalles: detalles
+            };
+            
+            // Enviar email
+            emailjs.send('service_your_service', 'template_your_template', templateParams)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    mostrarModalExito();
+                    document.getElementById('bookingForm').reset();
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    alert('Hubo un error al enviar la reserva. Por favor intenta nuevamente.');
+                });
+        }
+        
+        function mostrarModalExito() {
+            const modal = document.getElementById('successModal');
+            modal.classList.add('active');
+            
+            setTimeout(() => {
+                closeModal();
+            }, 5000);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('active');
+        }
+
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        const dateInput = document.getElementById('fecha');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .pricing-card, .testimonial-card, .about-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
